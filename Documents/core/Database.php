@@ -5,10 +5,10 @@ class Database {
     public static function getInstance(): PDO {
         if (self::$conn === null) {
             // 🔧 Database configuration
-            $host = "localhost";
+            $host = "db.dtpikwqnwoieumupwtxf.supabase.co";
             $port = "5432";
-            $dbname = "BH_db";          // imong database name
-            $user = "pos_role";         // ilisi kung lain ang imong PostgreSQL user
+            $dbname = "postgres";          // imong database name
+            $user = "postgres";         // ilisi kung lain ang imong PostgreSQL user
             $password = "jayson222000"; // pwede empty kung walay password
 
             $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
