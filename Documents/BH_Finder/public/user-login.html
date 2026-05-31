@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Login | BH Finder</title>
+   <link rel="icon" href="images/bh2.jpg" type="image/jpeg">
+  <!-- Bootstrap styling -->
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+  <!--  Centered login card -->
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg p-4 rounded-4 auth-card-400">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-plus-fill fs-1 text-primary"></i>
+        <h3 class="fw-bold mt-2">User Login</h3>
+        <p class="text-muted">Enter your credentials to login</p>
+      </div>
+
+      <!--  Usa ra ka form (no nested forms) -->
+      <form id="userLoginForm">
+        <div class="mb-3">
+          <input type="text" class="form-control" id="username" placeholder="Username" required autocomplete="username">
+        </div>
+        <!--  [GI-USAB] Gihimong input group para sa show/hide password -->
+        <div class="mb-3 input-group">
+          <input type="password" class="form-control" id="password" placeholder="Password" required autocomplete="current-password">
+          <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+            <i class="bi bi-eye-slash"></i>
+          </button>
+        </div>
+        <!-- [BAG-O] Forgot Password Link -->
+        <div class="text-end mb-3">
+          <a href="forgot-password.html" class="text-decoration-none small text-primary">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 fw-semibold">Login</button>
+
+        <div class="text-center mt-3">
+          <small>
+            Don't have an account?
+            <a href="owner-signup.html" class="text-primary fw-semibold text-decoration-none">Sign Up</a>
+          </small>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!--  JS libraries -->
+  <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

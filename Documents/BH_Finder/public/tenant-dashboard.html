@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenant Dashboard | BH Finder</title>
+  <link rel="icon" href="images/bh2.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tenantdashboard.css"> <!-- [BAG-O] Gidugang ang CSS para sa tenant dashboard -->
+  <!-- [GI-DUGANG] Leaflet CSS para sa mapa -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+
+  <!-- [BAG-O] CSS para sa MarkerCluster plugin -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" crossorigin="anonymous" />
+
+</head>
+<body>
+  <div id="page-container">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="images/bh2.jpg" alt="BH Finder Logo" width="50" height="50" class="me-2">
+          <span class="fw-bold">Directory-Based Boarding House Finder</span>
+        </a>
+        <!-- [GI-AYO] Gihimong button ang logout ug giparehas sa owner's dashboard -->
+        <div class="d-flex align-items-center ms-auto">
+            <button class="btn btn-light btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- [GI-AYO] Gibalhin ang tanang content sa sulod sa #content-wrap para sa sticky footer -->
+    <div id="content-wrap">
+      <!-- Hero Section para sa Tenant Dashboard -->
+      <section class="page-hero">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div>
+          <h2 class="mb-1">Tenant Dashboard</h2>
+          <p class="mb-0 opacity-75">Welcome, <span id="tenantName" class="fw-bold"></span></p>
+        </div>
+        <div class="d-none d-md-block"><i class="bi bi-person-check-fill icon-lg"></i></div>
+      </div>
+    </section>
+
+      <!-- Section para sa "My Bookings" -->
+      <section class="container py-4">
+      <div class="card">
+        <!-- [GI-AYO] Gihimong collapsible ang card header -->
+        <!-- Ang sulod nga itago/ipakita -->
+      </div>
+    </section>
+        <!-- Booking section removed -->
+
+      <!-- Wrapper para sa List View -->
+      <div id="list-view-container">
+        <section class="bg-light py-2 border-top">
+          <div class="container text-center">
+            <button id="mapViewBtn" class="btn btn-secondary"><i class="bi bi-map-fill me-2"></i>Map View</button>
+          </div>
+        </section>
+
+        <main class="py-4">
+          <div class="container">
+            <!-- Price Range Filter Buttons -->
+            <section class="mb-4 text-center">
+              <h4 class="fw-bold text-dark border-bottom pb-2 mb-4">Boarding Houses</h4>
+              <!-- Wrapper para sa horizontal scroll sa gagmay nga screens -->
+              <div class="overflow-auto pb-2">
+                <div class="btn-group shadow-sm" role="group" aria-label="Price range filter">
+                  <button type="button" class="btn btn-outline-primary price-range-btn active" data-min="0" data-max="999999">All</button>
+                  <button type="button" class="btn btn-outline-primary price-range-btn" data-min="1000" data-max="1500">₱1,000 - ₱1,500</button>
+                  <button type="button" class="btn btn-outline-primary price-range-btn" data-min="1501" data-max="2000">₱1,501 - ₱2,000</button>
+                  <button type="button" class="btn btn-outline-primary price-range-btn" data-min="2001" data-max="2500">₱2,001 - ₱2,500</button>
+                  <button type="button" class="btn btn-outline-primary price-range-btn" data-min="2501" data-max="3000">₱2,501 - ₱3,000</button>
+                  <button type="button" class="btn btn-outline-primary price-range-btn" data-min="3001" data-max="999999">₱3,001+</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Lista sa mga Boarding House -->
+            <div id="tenant-bh-list-wrapper">
+              <section>
+                <div id="list-spinner" class="text-center d-none">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+                <div class="row" id="bh-list">
+                  <!-- Ang mga boarding house cards i-inject dinhi sa JS -->
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div> <!-- End sa list-view-container -->
+    </div> <!-- End sa #content-wrap -->
+    
+    <footer class="footer">
+      <p>&copy; 2025 Directory-Based Boarding House Finder | All Rights Reserved</p>
+    </footer>
+  </div> <!-- End sa #page-container -->
+
+  <!-- [BAG-O] HTML Structure para sa Full-Screen Map View -->
+  <div id="map-view">
+    <div class="d-flex flex-column h-100">
+      <!-- Map Header -->
+      <header class="p-2 bg-primary text-white d-flex justify-content-between align-items-center shadow-sm">
+        <h5 class="mb-0">Boarding House Map</h5>
+        <div class="d-flex align-items-center">
+          <button class="btn btn-light btn-sm" id="backToListBtn"><i class="bi bi-list-ul me-1"></i> Back to List</button>
+        </div>
+      </header>
+      <!-- Map Container -->
+      <div id="full-map-container" class="flex-grow-1"></div>
+    </div>
+  </div>
+
+  <!-- [GI-DUGANG] Modal para sa pagtan-aw sa mga Detalye sa Boarding House (gikan sa index.html ug gi-modify) -->
+  <div class="modal fade" id="bhDetailModal" tabindex="-1" aria-labelledby="bhDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <!-- [GI-AYO] Gidugang ang loading spinner sa sulod sa modal -->
+        <div id="modal-loading-spinner" class="position-absolute top-50 start-50 translate-middle d-none z-10">
+          <div class="spinner-border text-primary spinner-3rem" role="status"></div>
+        </div>
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="bhDetailModalLabel">Boarding House Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4">
+            <!-- Left Column: Images and Basic Info -->
+            <div class="col-lg-7">
+              <div id="bhDetailCarousel" class="mb-3">
+                <!-- Carousel injected by JS -->
+              </div>
+              <hr>
+              <h5><i class="bi bi-card-checklist text-primary me-2"></i>Details</h5>
+              <div class="row ps-3">
+                <div class="col-sm-6 mb-2"><strong>Available Rooms:</strong> <span id="bhDetailRooms"></span></div>
+                <div class="col-sm-6 mb-2"><strong>Beds per Room:</strong> <span id="bhDetailBeds"></span></div>
+                <div class="col-sm-6 mb-2"><strong>Gender Allowed:</strong> <span id="bhDetailGender"></span></div>
+                <div class="col-sm-6 mb-2"><strong>Monthly Rate:</strong> <span id="bhDetailPrice" class="fw-bold"></span></div>
+              </div>
+              <hr>
+              <h5><i class="bi bi-wifi text-primary me-2"></i>Amenities</h5>
+              <p id="bhDetailAmenities" class="ps-3"></p>
+              <!-- [BAG-O] Section para ipakita ang Terms and Regulations -->
+              <hr>
+              <h5><i class="bi bi-file-text-fill text-primary me-2"></i>Terms & Regulations</h5>
+              <p id="bhDetailTerms" class="ps-3 pre-wrap"></p>
+              <!-- Terms & Regulations agreement checkbox removed -->
+              <hr>
+              <h5><i class="bi bi-telephone-fill text-primary me-2"></i>Contact Owner</h5>
+              <p id="bhDetailPhone" class="ps-3"></p>
+              <p id="bhDetailFacebook" class="ps-3"></p>
+              <p id="bhDetailWebsite" class="ps-3"></p>
+            </div>
+            <!-- Right Column: Map, Address, and Room Rates -->
+            <div class="col-lg-5">
+              <div class="p-3 bg-light rounded-3">
+                <p class="mb-2"><i class="bi bi-geo-alt-fill text-primary me-2"></i><strong>Address:</strong> <span id="bhDetailAddress"></span></p>
+                <div id="bhDetailMap" class="map-box map-200 mb-3"></div>
+                <p id="map-message-details" class="text-muted small text-center"></p>
+              </div>
+              <hr>
+              <!-- [BAG-O] Room Rates Section -->
+              <div class="mt-3">
+                <button class="btn btn-success w-100" type="button" id="viewRoomRatesBtn">
+                  <i class="bi bi-tags-fill me-2"></i> Rooms With different Prices
+                </button>
+                <div class="collapse mt-2" id="roomRatesCollapse">
+                  <div class="list-group" id="roomRatesContainer">
+                    <!-- Room rates will be injected here by JS -->
+                  </div>
+                </div>
+                <!-- Modal for Room Details -->
+                <div class="modal fade" id="roomDetailModal" tabindex="-1" aria-labelledby="roomDetailModalLabel" aria-hidden="true">
+                  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content">
+                      <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="roomDetailModalLabel">Room Details</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body" id="roomDetailModalBody">
+                        <!-- Room details will be injected here by JS -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <!-- [GI-AYO] Button para sa pag-book. Gikuha ang data-bs-toggle/target para ang JS na ang mo-handle sa click. -->
+          <!-- Book Now button removed -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [BAG-O] Modal para sa pag-view sa hulagway sa kwarto (Image Viewer) -->
+  <div class="modal fade" id="imageViewerModal" tabindex="-1" aria-labelledby="imageViewerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-1">
+          <img id="fullImageView" src="" class="img-fluid w-100" alt="Full image view">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <!-- [GI-AYO] Gikuha ang daan nga script ug gi-ilisdan sa main.js nga naay sakto nga logic -->
+  <!-- [BAG-O] JavaScript para sa MarkerCluster plugin (kinahanglan mauna sa main.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" crossorigin="anonymous"></script>
+  <script src="main.js"></script>
+</body>
+</html>

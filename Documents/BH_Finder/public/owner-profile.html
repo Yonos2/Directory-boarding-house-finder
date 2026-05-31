@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Profile | BH Finder</title>
+    <link rel="icon" href="images/bh2.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page-container">
+        <nav class="navbar navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="owner-dashboard.html">
+                    <img src="images/bh2.jpg" alt="BH Finder Logo" width="50" height="50" class="me-2">
+                    <span class="fw-bold">Directory-Based Boarding House Finder</span>
+                </a>
+                <div class="d-flex align-items-center">
+                    <a href="owner-dashboard.html" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-arrow-left"></i> Back to Dashboard
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm dropdown-toggle" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i> Profile
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="owner-profile.html"><i class="bi bi-person-vcard me-2"></i>Personal Info</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button class="dropdown-item text-danger" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container py-5">
+            <div id="content-wrap">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h2 class="mb-0">Personal Information</h2>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-12">
+                                        <form id="owner-profile-form">
+                                            <div class="mb-3">
+                                                <label for="owner-name" class="form-label fw-bold">Name</label>
+                                                <input type="text" class="form-control-plaintext" id="owner-name" value="loading..." readonly>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="owner-email" class="form-label fw-bold">Email</label>
+                                                <input type="email" class="form-control-plaintext" id="owner-email" value="loading..." readonly>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="owner-phone" class="form-label fw-bold">Phone Number</label>
+                                                <input type="text" class="form-control-plaintext" id="owner-phone" value="loading..." readonly>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="business-tax-number" class="form-label fw-bold">Business Tax Number</label>
+                                                <input type="text" class="form-control-plaintext" id="business-tax-number" value="loading..." readonly>
+                                            </div>
+                                        </form>
+
+                                        <hr class="my-4">
+
+                                        <div>
+                                            <h5 class="fw-bold">My Documents</h5>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item d-flex justify-content-between align-items-center" id="id-picture-link-container">
+                                                    Owner's ID
+                                                    <a href="#" id="id-picture-link" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener noreferrer">
+                                                        <i class="bi bi-eye me-1"></i> View
+                                                    </a>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between align-items-center" id="business-permit-link-container">
+                                                    Business Permit
+                                                    <a href="#" id="business-permit-link" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener noreferrer">
+                                                        <i class="bi bi-eye me-1"></i> View
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <div class="mt-3">
+                                                <label for="new-business-permit" class="form-label small">Update Business Permit</label>
+                                                <div class="input-group">
+                                                    <input type="file" class="form-control form-control-sm" id="new-business-permit" accept="image/*,application/pdf">
+                                                    <button class="btn btn-sm btn-primary" type="button" id="update-permit-btn">Update</button>
+                                                </div>
+                                                <div class="form-text small">Upload a new permit to replace the old one.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer mt-auto py-3 bg-primary text-white">
+            <div class="container text-center">
+                <span>&copy; 2025 Directory-Based Boarding House Finder | All Rights Reserved</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="owner-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign Up | BH Finder</title>
+   <link rel="icon" href="images/bh2.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg p-4 rounded-4 auth-card-400">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-plus-fill fs-1 text-primary"></i>
+        <h3 class="fw-bold mt-2">Admin Sign Up</h3>
+        <p class="text-muted">Create an admin account to manage the system</p>
+      </div>
+
+      <form id="signupForm">
+        <!-- [BAG-O] Alert container para sa success/error messages -->
+        <div id="signup-alert-container"></div>
+
+        <div class="mb-3">
+          <input type="text" class="form-control" id="fullname" name="fullname" placeholder="Full Name" required autocomplete="name">
+        </div>
+        <div class="mb-3">
+          <input type="text" class="form-control" id="username" name="username" placeholder="Username" required autocomplete="username">
+        </div>
+        <div class="mb-3">
+          <input type="email" class="form-control" id="email" name="email" placeholder="Email" required autocomplete="email">
+        </div>
+        <!--  [GI-USAB] Gihimong input group para sa show/hide password -->
+        <div class="mb-3 input-group">
+          <input type="password" class="form-control" id="password" name="password" placeholder="Password" required autocomplete="new-password">
+          <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+            <i class="bi bi-eye-slash"></i>
+          </button>
+        </div>
+        <input type="hidden" id="role" name="role" value="admin">
+        <!-- [GI-USAB] Field para sa Admin Secret Key -->
+        <div class="mb-3">
+          <input type="password" class="form-control" id="secret_key" name="secret_key" placeholder="Admin Secret Key" required autocomplete="new-password">
+        </div>
+        <!--  [BAG-O] Checkbox para ipakita ang secret key -->
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="showSecretKey">
+          <label class="form-check-label small" for="showSecretKey">
+            Show Secret Key
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 fw-semibold">Sign Up</button>
+        <div class="text-center mt-3">
+          <small>Already have an account? <a href="admin-login.html" class="text-primary fw-semibold">Login</a></small>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- [BAG-O] Success Pop-up Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-body text-center p-5">
+          <div class="mb-4"><i class="bi bi-check-circle-fill text-success icon-xxl"></i></div>
+          <h3 class="fw-bold mb-3">Signup Successful!</h3>
+          <p class="text-muted mb-4">Admin account created successfully. You can now manage the system by logging in.</p>
+          <div class="d-grid">
+            <button type="button" class="btn btn-success btn-lg fw-semibold rounded-pill" id="goToLoginBtn">Go to Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [BAG-O] Error Pop-up Modal -->
+  <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-body text-center p-5">
+          <div class="mb-4"><i class="bi bi-exclamation-triangle-fill text-danger icon-xxl"></i></div>
+          <h3 class="fw-bold mb-3">Signup Failed</h3>
+          <p class="text-muted mb-4" id="errorModalMessage">Something went wrong. Please check your details and try again.</p>
+          <div class="d-grid">
+            <button type="button" class="btn btn-danger btn-lg fw-semibold rounded-pill" data-bs-dismiss="modal">Try Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <!-- [GI-USAB] Gigamit na ang bag-ong admin-signup.js para sa admin-specific logic -->
+  <script src="admin-signup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+#page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#content-wrap {
+  flex: 1;
+}
+
+/* --- GLOBAL STYLES (Gigamit sa daghang pages) --- */
+body {
+  background: linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #374151;
+}
+
+/* --- NAVBAR (Global) --- */
+.navbar {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.navbar .nav-link {
+  font-weight: 500;
+  margin-right: 10px;
+  transition: color 0.2s;
+}
+.navbar .nav-link:hover {
+  color: #dbeafe !important;
+}
+
+/* --- HERO SECTION (Para sa index.html) --- */ 
+.hero {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/bh2.png') center/cover no-repeat;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white; /* Gibalik sa white para klaro sa itom nga background */
+}
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 8px;
+}
+
+/* --- SEARCH BOX (Para sa index.html) --- */
+.search-box {
+  margin-top: -40px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+#searchBox {
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 1.05rem;
+  padding: 0.7rem 1.1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#searchBox:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13,110,253,0.12);
+}
+
+/* --- BUTTONS (Global) --- */
+.btn-primary {
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.55rem 1.2rem;
+  box-shadow: 0 2px 8px rgba(13,110,253,0.15);
+  border: none;
+  transition: all 0.2s;
+}
+.btn-primary:hover {
+  box-shadow: 0 4px 16px rgba(13,110,253,0.25);
+  opacity: 0.95;
+}
+
+/* --- CARD DESIGN (Para sa Boarding House list sa index.html ug tenant-dashboard.html) --- */
+.card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  border: 1px solid var(--bs-border-color-translucent); /* [GI-USAB] Nipis nga border */
+  border-radius: 12px; /* [GI-USAB] Softer corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* [GI-USAB] Mas subtle nga shadow */
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important; /* [GI-USAB] Mas klaro nga shadow on hover */
+}
+.card-img-top {
+  border-top-left-radius: 11px; /* [GI-USAB] I-match sa card's border-radius */
+  border-top-right-radius: 11px;
+  height: 200px;
+  object-fit: cover;
+}
+.card-title {
+  font-weight: 600;
+  color: #1e293b;
+}
+.card-text {
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+/* --- FOOTER (Global) --- */
+.footer {
+  background: #0d6efd;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.95rem;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+}
+.footer p {
+  margin: 0;
+}
+
+/* [BAG-O] CSS para sa collapsible icon sa tenant-dashboard */
+.collapse-icon {
+  transition: transform 0.3s ease;
+}
+
+/* I-rotate ang icon kung dili collapsed (gipakita ang content) */
+a[aria-expanded="true"] .collapse-icon {
+  transform: rotate(180deg);
+}
+
+/* --- Security-friendly replacements for inline styles --- */
+.pre-wrap { white-space: pre-wrap; }
+.icon-xxl { font-size: 5rem; }
+.icon-lg { font-size: 40px; opacity: .9; }
+.auth-card-400 { max-width: 400px; width: 100%; }
+.auth-card-450 { max-width: 450px; width: 100%; }
+.map-box {
+  height: 200px; /* Default height */
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  background-color: #e9ecef; /* Placeholder color */
+}
+.map-200 { height: 200px; }
+.map-250 { height: 250px; }
+.map-300 { height: 300px; }
+
+/* [BAG-O] STYLES PARA SA MAP VIEW */
+
+/* Kung active ang mapa, itago ang scrollbar sa body */
+body.map-is-active {
+  overflow: hidden;
+}
+
+#map-view {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1050;
+  background-color: #fff;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+body.map-is-active #map-view {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#full-map-container {
+  width: 100%;
+}
+
+.map-search-bar-container {
+  position: absolute;
+  z-index: 10; 
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+}
+
+#map-search-suggestions {
+  top: 100%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+}
+
+.map-controls {
+  position: absolute;
+  bottom: 20px; 
+  right: 20px; 
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  z-index: 10;
+}
+
+.map-controls .btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.room-thumbnail {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  border: 2px solid transparent;
+  border-radius: 5px;
+}
+
+.room-thumbnail:hover {
+  transform: scale(1.05);
+  border-color: #0d6efd;
+}
+
+.leaflet-tile-container {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.spinner-3rem { width: 3rem; height: 3rem; }
+.z-10 { z-index: 10; }
+
+/* [BAG-O] CSS para i-highlight ang Terms & Regulations section */
+@keyframes highlight {
+  0% { background-color: rgba(255, 255, 0, 0); }
+  50% { background-color: rgba(255, 255, 0, 0.5); }
+  100% { background-color: rgba(255, 255, 0, 0); }
+}
+.highlight-terms {
+  animation: highlight 2s ease-in-out;
+  border-radius: 5px;
+  padding: 5px;
+}
